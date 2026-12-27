@@ -1,16 +1,19 @@
-import { notFound } from 'next/navigation';
 import { getRequestConfig } from 'next-intl/server';
 import { LOCALES } from '@/constants/i18n';
 
-// Can be imported from a shared config
+type Locale = (typeof LOCALES)[number];
 
-export default getRequestConfig(async ({ locale }) => {
-  if (!locale || !LOCALES.includes(locale as (typeof LOCALES)[number])) {
-    locale = LOCALES[0];
-  }
+const isLocale = (value: unknown): value is Locale =>
+  LOCALES.includes(value as Locale);
+
+export default getRequestConfig(async ({ locale, requestLocale }) => {
+  // `locale` is only set when it is passed explicitly, e.g. getMessages({locale});
+  // the one from the URL arrives as `requestLocale`.
+  const requested = locale ?? (await requestLocale);
+  const resolved = isLocale(requested) ? requested : LOCALES[0];
 
   return {
-    locale: locale as (typeof LOCALES)[number],
-    messages: (await import(`../messages/${locale}.json`)).default,
+    locale: resolved,
+    messages: (await import(`../messages/${resolved}.json`)).default,
   };
 });

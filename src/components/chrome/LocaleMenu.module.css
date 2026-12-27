@@ -1,0 +1,103 @@
+/* Zero specificity: whoever places the menu may pin it somewhere else. */
+:where(.menu) {
+  position: relative;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.chevron {
+  width: 0.7rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  transition: rotate 0.6s var(--ease-out);
+}
+
+.menu[data-open='true'] .chevron {
+  rotate: -180deg;
+}
+
+/* A slip of paper that unrolls from behind the button. */
+.panel {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 2;
+  min-width: 13rem;
+  color: var(--ink);
+  background: url(../../assets/botanica/paper.avif) 0 0 / 540px var(--ivory);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 0.8rem 1.6rem rgb(40 30 28 / 0.18);
+  visibility: hidden;
+  clip-path: inset(0 -2rem 100% -2rem);
+  transition:
+    clip-path 0.5s var(--ease-out),
+    visibility 0s 0.5s;
+}
+
+.menu[data-opens='up'] .panel {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 0.25rem);
+  left: 0;
+  clip-path: inset(100% -2rem 0 -2rem);
+}
+
+.menu[data-open='true'] .panel {
+  visibility: visible;
+  clip-path: inset(-2rem -2rem -3rem);
+  transition:
+    clip-path 0.7s var(--ease-out),
+    visibility 0s;
+}
+
+.list {
+  max-height: min(60vh, 22rem);
+  padding-block: 0.4rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  font-size: 1.0625rem;
+  transition: padding 0.5s var(--ease-out);
+}
+
+.option:focus-visible {
+  outline-offset: -4px;
+}
+
+.option:hover,
+.option[aria-current] {
+  font-style: italic;
+}
+
+.option:hover {
+  padding-left: 1.5rem;
+}
+
+.option :global(.annotation) {
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+.mark {
+  width: 1rem;
+  height: 1rem;
+}

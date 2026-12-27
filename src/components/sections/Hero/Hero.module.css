@@ -1,0 +1,507 @@
+/*
+ * The first plate. Mobile and portrait screens are composed first; the poster
+ * layout below takes over on landscape screens and is measured in --u, one
+ * hundredth of a 16:9 frame, so the whole composition scales like a print.
+ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--masthead);
+}
+
+.ground {
+  position: absolute;
+  inset: 0;
+}
+
+.block {
+  position: absolute;
+}
+
+.blockRed {
+  top: 12vw;
+  right: 0;
+  width: 60%;
+  height: 66vw;
+  background: var(--red);
+}
+
+.compass {
+  position: absolute;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  opacity: 0.55;
+  overflow: visible;
+}
+
+.compass {
+  top: 4rem;
+  left: -20vw;
+  width: 108vw;
+}
+
+.opening {
+  position: relative;
+  z-index: 3;
+  padding: 7vw var(--gutter) 0;
+}
+
+.title {
+  font-size: 30vw;
+}
+
+.title_uk {
+  font-size: 27vw;
+}
+
+.title_ro {
+  font-size: 24.5vw;
+}
+
+.titleStar {
+  position: absolute;
+  top: 40vw;
+  right: 17vw;
+  width: 11vw;
+}
+
+.lead {
+  max-width: 21em;
+  margin-top: 2.25rem;
+  font-size: clamp(1.25rem, 5.4vw, 1.875rem);
+  font-style: italic;
+  font-variation-settings: 'opsz' 60;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.leadRule {
+  display: block;
+  width: 7rem;
+  height: 1px;
+  margin-top: 1.5rem;
+  background: var(--ink);
+}
+
+.art {
+  position: relative;
+  z-index: 2;
+  height: 126vw;
+}
+
+.rose {
+  top: 2vw;
+  left: 15vw;
+  width: 74vw;
+  --r: 2deg;
+}
+
+.introduction {
+  position: relative;
+  z-index: 3;
+  padding: 2.75rem var(--gutter) 3.5rem;
+  background: var(--ivory);
+}
+
+.bio {
+  display: grid;
+  gap: 1em;
+  max-width: 36em;
+  text-wrap: pretty;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  margin-block: 2rem;
+}
+
+.rule::before {
+  content: '';
+  width: 10rem;
+  height: 1px;
+  background: var(--ink);
+}
+
+.rule svg {
+  width: 1.5rem;
+  margin-left: -0.75rem;
+}
+
+.stackTitle {
+  font-size: 1.4375rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.list {
+  columns: 2;
+  column-gap: 1.5rem;
+  margin-top: 0.85rem;
+  line-height: 1.8;
+  font-variant-numeric: lining-nums;
+}
+
+.statement {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3.25rem var(--gutter);
+  color: var(--parchment);
+  background: var(--ink);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.phrase {
+  animation: appear 0.9s 1s var(--ease-out) backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.statementStar {
+  flex: none;
+  width: 3rem;
+  color: var(--red);
+}
+
+.more {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 27vw;
+  }
+
+  .title_uk {
+    font-size: 25vw;
+  }
+
+  .title_ro {
+    font-size: 23vw;
+  }
+
+  .titleStar {
+    top: 37vw;
+    right: 36vw;
+    width: 9vw;
+  }
+
+  .lead {
+    max-width: 43vw;
+  }
+
+  .art {
+    height: 72vw;
+  }
+
+  .blockRed {
+    top: -16vw;
+    width: 46%;
+    height: 62vw;
+  }
+
+  .rose {
+    top: -26vw;
+    left: 40vw;
+    width: 56vw;
+  }
+
+  .introduction {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    padding-block: 4rem;
+  }
+
+  .rule {
+    display: none;
+  }
+
+  .statement {
+    justify-content: center;
+    padding-block: 4rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------- the poster */
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  /* The hero holds still for one screen while the next sheet slides over it. */
+  .stage {
+    --height: max(100svh, 45rem);
+    --u: min(1vw, var(--height) / 56.25);
+    height: calc(var(--height) + 100svh);
+    /* Leaves room for the torn edge of the next sheet below the fold. */
+    margin-bottom: calc(-100svh + max(3.6vw, 3.4rem));
+  }
+
+  .stage > section {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--height)));
+    z-index: 0;
+  }
+
+  .hero {
+    display: block;
+    height: var(--height);
+    padding-top: 0;
+  }
+
+  .ground {
+    left: var(--rail);
+  }
+
+  .blockRed {
+    top: var(--masthead);
+    left: calc(50% - 15.5 * var(--u));
+    right: auto;
+    width: calc(20.5 * var(--u));
+    height: calc(41 * var(--u) - var(--masthead));
+  }
+
+  .blockFoot {
+    right: calc(12 * var(--u));
+    bottom: 0;
+    left: calc(50% - 24.5 * var(--u));
+    height: calc(4.8 * var(--u));
+    background: var(--red);
+  }
+
+  .compass {
+    top: calc(2 * var(--u));
+    left: calc(1.2 * var(--u));
+    width: calc(43 * var(--u));
+  }
+
+  .opening {
+    position: absolute;
+    z-index: 3;
+    top: calc(8.4 * var(--u));
+    left: calc(var(--rail) + 4.2 * var(--u));
+    width: calc(34 * var(--u));
+    padding: 0;
+  }
+
+  .title,
+  .title_uk,
+  .title_ro {
+    font-size: calc(12.6 * var(--u));
+  }
+
+  .title_ro {
+    font-size: calc(10.4 * var(--u));
+  }
+
+  .titleStar {
+    top: calc(12 * var(--u));
+    right: auto;
+    left: calc(16.6 * var(--u));
+    width: calc(4 * var(--u));
+  }
+
+  .title_uk + .titleStar,
+  .title_it + .titleStar {
+    top: calc(3.6 * var(--u));
+    left: calc(21.4 * var(--u));
+  }
+
+  .title_ro + .titleStar {
+    top: calc(10 * var(--u));
+    left: calc(22 * var(--u));
+  }
+
+  .lead {
+    max-width: none;
+    width: calc(23 * var(--u));
+    margin-top: calc(2 * var(--u));
+    font-size: max(1.0625rem, calc(1.42 * var(--u)));
+    line-height: 1.28;
+  }
+
+  .leadRule {
+    width: calc(8.6 * var(--u));
+    margin-top: calc(1.3 * var(--u));
+  }
+
+  .art {
+    position: absolute;
+    inset: 0 0 0 var(--rail);
+    height: auto;
+  }
+
+  .rose {
+    top: calc(5.2 * var(--u));
+    left: calc(50% - 14.6 * var(--u));
+    width: calc(33 * var(--u));
+    --r: 0deg;
+  }
+
+  .introduction {
+    position: absolute;
+    top: calc(12.4 * var(--u));
+    right: calc(3.4 * var(--u));
+    display: block;
+    width: calc(20.6 * var(--u));
+    padding: 0;
+    background: none;
+  }
+
+  .bio {
+    font-size: max(0.875rem, calc(1.08 * var(--u)));
+    line-height: 1.42;
+  }
+
+  .rule {
+    display: flex;
+    margin-block: calc(1.7 * var(--u));
+  }
+
+  .rule::before {
+    width: calc(10 * var(--u));
+  }
+
+  .stackTitle {
+    font-size: max(1.0625rem, calc(1.48 * var(--u)));
+  }
+
+  /* Names run on, separated by points, the way a printer would save a column. */
+  .list {
+    columns: auto;
+    margin-top: calc(0.7 * var(--u));
+    font-size: max(0.8125rem, calc(1 * var(--u)));
+    line-height: 1.75;
+  }
+
+  .list li {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  .list li:not(:last-child)::after {
+    content: ' \2022';
+  }
+
+  /* The list is written without spaces between items; give it places to break. */
+  .list li + li::before {
+    content: ' ';
+    white-space: normal;
+  }
+
+  .statement {
+    position: absolute;
+    right: 0;
+    bottom: calc(3.4 * var(--u));
+    gap: calc(1.8 * var(--u));
+    width: calc(27 * var(--u));
+    height: calc(11 * var(--u));
+    padding: 0 calc(1.6 * var(--u)) 0 calc(2.2 * var(--u));
+    font-size: max(0.875rem, calc(1.16 * var(--u)));
+  }
+
+  .statementStar {
+    width: calc(4 * var(--u));
+  }
+
+  .more {
+    position: absolute;
+    bottom: 0;
+    left: var(--rail);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: calc(4.8 * var(--u));
+    padding-inline: calc(2.1 * var(--u));
+    background: var(--ivory);
+    font-size: max(1rem, calc(1.16 * var(--u)));
+    font-weight: 500;
+  }
+
+  .moreArrow {
+    width: calc(10 * var(--u));
+    transition: translate 0.7s var(--ease-out);
+  }
+
+  .more:hover .moreArrow {
+    translate: 0.75rem 0;
+  }
+}
+
+/* Narrow landscape: type has reached its minimum size and needs the height. */
+@media (min-width: 1024px) and (max-width: 1279px) and (min-aspect-ratio: 5/4) {
+  .stage {
+    --height: max(100svh, 48rem);
+  }
+}
+
+/* --------------------------------------------------------- opening moment */
+/* Colour and lines are plain CSS and never wait for a script. The text waits for
+   InkOpening, but not for long: if it does not come, the text shows by itself. */
+
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .title :global(.display-line),
+  .hero [data-ink] {
+    animation: unwritten 3.8s backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blockRed {
+    animation: lay 1.4s var(--ease-out) backwards;
+  }
+
+  .compass circle {
+    stroke-dasharray: 1;
+    animation: trace 2.6s 0.2s var(--ease-out) backwards;
+  }
+
+  .titleStar,
+  .rule svg {
+    animation: glint 1.4s 0.9s var(--ease-out) backwards;
+  }
+}
+
+@keyframes unwritten {
+  0%,
+  90% {
+    opacity: 0;
+  }
+}
+
+@keyframes lay {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes glint {
+  from {
+    scale: 0;
+    rotate: -90deg;
+  }
+}

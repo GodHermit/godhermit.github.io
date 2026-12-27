@@ -1,93 +1,124 @@
-import { LOCALES } from '@/constants/i18n';
-import { clsx } from '@heroui/shared-utils';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { Viewport } from 'next';
+import { clsx } from 'clsx';
+import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
-import { Inter } from 'next/font/google';
+import {
+  IBM_Plex_Mono,
+  Manrope,
+  Marck_Script,
+  Playfair,
+} from 'next/font/google';
 import { notFound } from 'next/navigation';
-import { Providers } from '../providers';
+import { LOCALES } from '@/constants/i18n';
+import { profile } from '@/content/profile';
+import { pageMetadata } from '@/lib/metadata';
 import './global.css';
 
-export const metadata = {
-  title: 'Oleh Proidakov',
-  description: 'Hi! My name is Oleh.',
-  icons: {
-    icon: [
-      {
-        url: '/assets/favicon.ico',
-      },
-      {
-        url: '/assets/favicon-32x32.png',
-        type: 'image/png',
-        sizes: '32x32',
-      },
-      {
-        url: '/assets/favicon-16x16.png',
-        type: 'image/png',
-        sizes: '16x16',
-      },
-    ],
-    apple: 'assets/apple-touch-icon.png',
-  },
-  manifest: '/manifest.json',
-  openGraph: {
-    title: 'Oleh Proidakov',
-    description: 'Hi! My name is Oleh.',
-    url: 'https://olehproidakov.pp.ua/',
-    siteName: 'Oleh Proidakov',
-    locale: 'en_US',
-    type: 'website',
-  },
-};
+type Locale = (typeof LOCALES)[number];
 
-export const viewport: Viewport = {
-  themeColor: '#000000',
-};
+interface LocaleProps {
+  params: Promise<{ locale: Locale }>;
+}
 
-const inter = Inter({
+// Only the Latin files are preloaded. Cyrillic and Latin Extended are declared
+// as well and fetched by the browser when a translation needs them.
+const display = Playfair({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
   display: 'swap',
-  fallback: ['sans-serif'],
+  variable: '--font-display',
+  fallback: ['Didot', 'Georgia', 'serif'],
 });
 
+const sans = Manrope({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-sans',
+  preload: false,
+});
+
+const mono = IBM_Plex_Mono({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-mono',
+  preload: false,
+});
+
+const hand = Marck_Script({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-hand',
+  preload: false,
+});
+
+export const viewport: Viewport = {
+  themeColor: '#e8dfd2',
+};
+
+export async function generateMetadata({
+  params,
+}: LocaleProps): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMetadata(locale);
+}
+
 export function generateStaticParams() {
-  return LOCALES.map(locale => ({ locale })); // Ensure locale is an array
+  return LOCALES.map(locale => ({ locale }));
 }
 
 export default async function RootLayout({
   children,
   params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: (typeof LOCALES)[number] }>;
-}) {
+}: LocaleProps & { children: React.ReactNode }) {
   const { locale } = await params;
+  if (!LOCALES.includes(locale)) notFound();
 
-  // Normalize locale to a string
-  const normalizedLocale = (Array.isArray(locale) ? locale[0] : locale) || 'en'; // Default to 'en' if undefined
+  setRequestLocale(locale);
+  const messages = await getMessages({ locale });
 
-  if (!LOCALES.includes(normalizedLocale)) {
-    return notFound();
-  }
-
-  setRequestLocale(normalizedLocale);
-
-  const messages = await getMessages({ locale: normalizedLocale });
+  const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Oleh Proidakov',
+    url: profile.siteUrl,
+    email: `mailto:${profile.email}`,
+    jobTitle: 'Full-Stack Developer',
+    sameAs: [profile.github, profile.linkedin, profile.telegram],
+  };
 
   return (
-    <html lang={normalizedLocale} suppressHydrationWarning>
-      <head />
-      <body
-        className={clsx(
-          'dark text-foreground bg-[rgb(6,6,7)]',
-          inter.className
-        )}
-      >
-        <GoogleAnalytics gaId="G-3K2LVX6MD1" />
-        <NextIntlClientProvider locale={normalizedLocale} messages={messages}>
-          <Providers>{children}</Providers>
+    // Browser extensions mark these two elements before React arrives; that is no error.
+    <html
+      suppressHydrationWarning
+      lang={locale}
+      className={clsx(
+        display.variable,
+        sans.variable,
+        mono.variable,
+        hand.variable
+      )}
+    >
+      <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
+        <NextIntlClientProvider
+          locale={locale}
+          messages={{
+            nav: messages.nav,
+            rail: messages.rail,
+            beyond: messages.beyond,
+            projects: messages.projects,
+          }}
+        >
+          {children}
         </NextIntlClientProvider>
+        <GoogleAnalytics gaId="G-3K2LVX6MD1" />
       </body>
     </html>
   );

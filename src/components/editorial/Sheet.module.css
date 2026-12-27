@@ -1,0 +1,60 @@
+/* One full-width sheet of paper stock. Each lies on top of the previous one. */
+.sheet {
+  position: relative;
+  z-index: 1;
+  background-color: var(--stock);
+}
+
+.content {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 0px;
+  padding-left: var(--rail);
+}
+
+/* Fibre and edge wear are printed over everything on the sheet, artwork included. */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: url(../../assets/botanica/paper.avif) 0 0 / 540px;
+}
+
+/* Falls over a sheet while the next one is laid on top of it. */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Stained at the head and at the foot; never stretched along the sheet. */
+.wear {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.wear::before,
+.wear::after {
+  --length: max(62vw, 34rem);
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(50%, var(--length) / 2);
+  background: url(../../assets/botanica/stain.avif) 50% 0 / 100% var(--length)
+    no-repeat;
+  -webkit-mask: linear-gradient(transparent, #000 22%, transparent);
+  mask: linear-gradient(transparent, #000 22%, transparent);
+}
+
+.wear::after {
+  inset: auto 0 0;
+  background-position: 50% 100%;
+  -webkit-mask: linear-gradient(transparent, #000 78%, transparent);
+  mask: linear-gradient(transparent, #000 78%, transparent);
+}

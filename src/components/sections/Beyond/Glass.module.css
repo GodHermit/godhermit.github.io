@@ -1,0 +1,183 @@
+@property --radius {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.figure {
+  position: relative;
+  z-index: 2;
+}
+
+.plate {
+  --x: 62%;
+  --y: 37%;
+  --radius: var(--glass);
+  position: relative;
+  aspect-ratio: 1287 / 1193;
+  transition: --radius 1.1s var(--ease-out);
+  touch-action: pan-y;
+}
+
+@media (hover: hover) {
+  .plate:hover {
+    --radius: calc(var(--glass) * 1.22);
+  }
+
+  .plate:not([data-open='true']) {
+    cursor: none;
+  }
+}
+
+.plate[data-open='true'] {
+  --radius: 95vmax;
+}
+
+/* First the flower, then the glass over it: open, it would hide the very spot where the
+   rose begins to show. It opens once the light has passed there. Keyframes, because
+   WebKit does not wait out the delay of a transition on --radius. */
+.plate:has([data-entrance='waiting']) :is(.beneath, .rim) {
+  opacity: 0;
+}
+
+.plate:has([data-entrance='now']) {
+  animation: open 1.5s 1.4s var(--ease-out) backwards;
+}
+
+.plate:has([data-entrance='now']) .rim {
+  animation: surface 0.3s 1.4s backwards;
+}
+
+@keyframes open {
+  from {
+    --radius: 0px;
+  }
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+  }
+}
+
+.rose {
+  inset: 0;
+}
+
+/* The same flower in red, lying exactly on the black one. Nothing else is behind the
+   glass, so past the petals it shows the paper, as a glass would. */
+.beneath {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(var(--radius) at var(--x) var(--y));
+}
+
+.rim {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--radius) * 2);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 3px solid var(--ivory);
+  border-radius: 50%;
+  outline: 1.5px solid var(--ink);
+  pointer-events: none;
+}
+
+/* The handle. */
+.rim::after {
+  content: '';
+  position: absolute;
+  top: 85.6%;
+  left: 85.6%;
+  width: 36%;
+  height: 7px;
+  margin-top: -2px;
+  border: 1px solid var(--ivory);
+  background: var(--ink);
+  border-radius: 0 3px 3px 0;
+  rotate: 45deg;
+  transform-origin: 0 50%;
+}
+
+.plate[data-open='true'] .rim {
+  opacity: 0;
+}
+
+.noteA,
+.noteB,
+.noteC,
+.noteD {
+  /* Slips of paper: a pen would be lost on the petals themselves. */
+  position: absolute;
+  width: max-content;
+  max-width: 12ch;
+  padding: 0.2em 0.6em 0.3em;
+  color: var(--ink);
+  background: var(--ivory);
+  box-shadow: 0 2px 6px rgb(30 0 4 / 0.45);
+  font-size: 1rem;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.noteA {
+  top: 48%;
+  left: 44%;
+  rotate: -9deg;
+}
+
+.noteB {
+  top: 11%;
+  left: 9%;
+  rotate: 12deg;
+}
+
+.noteC {
+  top: 70%;
+  left: 57%;
+  rotate: 6deg;
+}
+
+.noteD {
+  top: 62%;
+  left: 13%;
+  rotate: -5deg;
+}
+
+@media (min-width: 640px) {
+  .noteA,
+  .noteB,
+  .noteC,
+  .noteD {
+    font-size: 1.25rem;
+  }
+
+  .noteC {
+    left: 63%;
+  }
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  align-items: baseline;
+  margin-top: 1.25rem;
+}
+
+.hint {
+  flex: 1 1 auto;
+}
+
+.button {
+  position: relative;
+}
+
+/* A larger target than the line of type suggests. */
+.button::after {
+  content: '';
+  position: absolute;
+  inset: -0.9rem -0.6rem;
+}

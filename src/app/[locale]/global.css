@@ -2,12 +2,220 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  background-color: var(--nextui-background) !important;
-  color: var(--nextui-foreground) !important;
+:root {
+  /* Paper stock */
+  --parchment: #e8dfd2;
+  --ivory: #f1e9dd;
+  --red: #a83b3c;
+  --lavender: #c5bdce;
+  --mist: #b9c4c9;
+  --sage: #b9bcaf;
+
+  /* Ink */
+  --ink: #171514;
+  --charcoal: #302b2a;
+  --hairline: rgb(23 21 20 / 0.42);
+
+  /* Layout */
+  --rail: 0px;
+  --gutter: 1.25rem;
+  --masthead: 4rem;
+
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
 }
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --rail: 4.25rem;
+    --gutter: clamp(2.25rem, 4.4vw, 5.5rem);
+    --masthead: 5.5rem;
+  }
+}
+
+html {
+  background-color: var(--parchment);
+  color: var(--ink);
+  scroll-padding-top: 1rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The page behind the mobile menu stays where it was. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Sections take focus after an anchor link, so the next Tab continues there. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+main {
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variation-settings: 'opsz' 26;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 5px;
+}
+
+/* ------------------------------------------------------------------ type */
+
+@layer components {
+  /* Playfair at its largest optical size: hairlines a printer would worry about. */
+  .display {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-variation-settings: 'opsz' 400;
+    letter-spacing: -0.045em;
+    line-height: 0.84;
+    /* The mask also clips, so give strokes that leave the box somewhere to go. */
+    padding: 0.2em 0.4em 0.4em;
+    margin: -0.2em -0.4em -0.4em;
+    -webkit-mask: url(../../assets/botanica/wear.webp) 0 0 / 420px;
+    mask: url(../../assets/botanica/wear.webp) 0 0 / 420px;
+  }
+
+  .display em {
+    font-style: italic;
+    letter-spacing: -0.05em;
+  }
+
+  /* One line of a headline, clipped so it can rise into view. The box is padded
+     so ascenders, descenders and italic overhang survive, and pulled back by the
+     same amount so nothing moves. Do not swap overflow for clip-path here: inside
+     a masked .display it makes WebKit drop the whole page while GSAP animates. */
+  .display-line {
+    display: block;
+    padding: 0.2em 0.4em 0.38em;
+    margin: -0.2em -0.4em -0.38em;
+    overflow: hidden;
+  }
+
+  .display-line > span {
+    display: block;
+  }
+
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .annotation {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+    font-size: 1.375rem;
+    line-height: 1.15;
+  }
+
+  /* A link drawn as an ink rule that is re-inked on hover. */
+  .ink-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px
+      no-repeat;
+    padding-bottom: 0.12em;
+    transition: background-size 0.6s var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .ink-link:hover {
+      animation: re-ink 0.9s var(--ease-out);
+    }
+  }
+}
+
+@keyframes re-ink {
+  0% {
+    background-size: 100% 1px;
+    background-position: 100% 100%;
+  }
+  45% {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+  46% {
+    background-size: 0 1px;
+    background-position: 0 100%;
+  }
+  100% {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+}
+
+/* ------------------------------------------------------------ transitions */
+
+/* Changing the language: the new page soaks through the old one from the menu. */
+html[data-soaking]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-soaking]::view-transition-new(root) {
+  animation: soak 1.7s cubic-bezier(0.5, 0, 0.15, 1);
+  mix-blend-mode: normal;
+  -webkit-mask: url(../../assets/botanica/ink.svg) no-repeat;
+  mask: url(../../assets/botanica/ink.svg) no-repeat;
+  -webkit-mask-position: calc(var(--ink-x) - 230vmax)
+    calc(var(--ink-y) - 230vmax);
+  mask-position: calc(var(--ink-x) - 230vmax) calc(var(--ink-y) - 230vmax);
+  -webkit-mask-size: 460vmax 460vmax;
+  mask-size: 460vmax 460vmax;
+}
+
+@keyframes soak {
+  from {
+    -webkit-mask-position: var(--ink-x) var(--ink-y);
+    mask-position: var(--ink-x) var(--ink-y);
+    -webkit-mask-size: 0 0;
+    mask-size: 0 0;
+  }
+}
+
+/* --------------------------------------------------------------- texture */
 
 .bg-noise {
   background-size: 109px;
   background-image: url(../../assets/images/noise.png);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }

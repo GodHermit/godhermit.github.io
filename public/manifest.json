@@ -1,7 +1,7 @@
 {
     "name": "Oleh Proidakov",
     "short_name": "Oleh",
-    "start_url": "https://olehproidakov.pp.ua/",
+    "start_url": "/",
     "icons": [{
         "src": "/assets/android-chrome-192x192.png",
         "sizes": "192x192",
@@ -11,7 +11,7 @@
         "sizes": "512x512",
         "type": "image/png"
     }],
-    "theme_color": "#beb7b1",
-    "background_color": "#1b1f1e",
+    "theme_color": "#e8dfd2",
+    "background_color": "#e8dfd2",
     "display": "standalone"
 }
