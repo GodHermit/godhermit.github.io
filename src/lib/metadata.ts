@@ -73,3 +73,17 @@ export async function pageMetadata(locale: Locale): Promise<Metadata> {
     },
   };
 }
+
+/** The same tags for an address that leads nowhere: nothing to index or share. */
+export async function notFoundMetadata(locale: Locale): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: 'notFound' });
+  return {
+    ...(await pageMetadata(locale)),
+    title: t('metaTitle'),
+    description: t('lead'),
+    alternates: null,
+    openGraph: null,
+    twitter: null,
+    robots: { index: false },
+  };
+}

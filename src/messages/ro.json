@@ -109,5 +109,12 @@
     "elsewhere": "Profiluri",
     "roseAlt": "Trandafir mare, aproape negru, cu petale vișinii, complet deschis, văzut din față",
     "top": "Înapoi sus"
+  },
+  "notFound": {
+    "metaTitle": "Pagina nu a fost găsită · Oleh Proidakov",
+    "titleA": "Pagină",
+    "titleB": "negăsită",
+    "lead": "La această adresă nu există nicio pagină. Poate că linkul este vechi sau adresa conține o greșeală.",
+    "home": "Mergi la pagina principală"
   }
 }

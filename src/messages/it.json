@@ -109,5 +109,12 @@
     "elsewhere": "Profili",
     "roseAlt": "Grande rosa quasi nera con petali rosso vino, completamente aperta, vista di fronte",
     "top": "Torna in cima"
+  },
+  "notFound": {
+    "metaTitle": "Pagina non trovata · Oleh Proidakov",
+    "titleA": "Pagina",
+    "titleB": "non trovata",
+    "lead": "A questo indirizzo non c’è nessuna pagina. Forse il link è vecchio o l’indirizzo contiene un errore.",
+    "home": "Vai alla pagina principale"
   }
 }
