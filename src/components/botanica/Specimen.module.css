@@ -91,6 +91,11 @@
   from {
     --lit: 0%;
     filter: brightness(0.25);
+    opacity: 0;
+  }
+  /* Still dark here. Safari on iPhone may show a picture a moment before its mask. */
+  8% {
+    opacity: 1;
   }
   to {
     --lit: 145%;

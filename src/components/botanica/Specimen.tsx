@@ -15,9 +15,15 @@ interface SpecimenProps {
   sways?: boolean;
   /** Leave empty for purely decorative cut-outs. */
   alt?: string;
-  /** On the first plate: loads at once and enters without waiting for a script. */
+  /** On the first plate: loads at once and enters as soon as it is there. */
   priority?: boolean;
 }
+
+/**
+ * Runs while the page is still being read, long before React: the entrance of the first
+ * picture waits until there is a picture. Without a script it does not wait.
+ */
+const awaitPicture = `<script>(function(i){i.dataset.entrance='waiting';var s=function(){i.dataset.entrance='now'};i.decode().then(s,s)})(document.currentScript.parentNode.previousElementSibling)</script>`;
 
 /** A painted cut-out from the asset library, with optional depth. */
 export function Specimen({
@@ -54,7 +60,11 @@ export function Specimen({
           fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           draggable={false}
+          suppressHydrationWarning={priority}
         />
+        {priority && (
+          <span hidden dangerouslySetInnerHTML={{ __html: awaitPicture }} />
+        )}
       </div>
     </div>
   );

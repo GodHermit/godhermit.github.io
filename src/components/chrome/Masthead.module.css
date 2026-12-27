@@ -255,3 +255,26 @@
   width: min(100vw, 70vh);
   --r: -24deg;
 }
+
+/* For the bars of Safari on iPhone, see tintBars(). It reads the colour from the style;
+   cut to the shape of a text that is not there, nothing of it is painted. */
+.edge {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: none;
+  height: 1rem;
+  background: var(--red);
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+}
+
+.edge:last-child {
+  inset: auto 0 0;
+}
+
+.menu[data-edges] .edge:not(:last-child),
+.menu[data-edges='both'] .edge {
+  display: block;
+}

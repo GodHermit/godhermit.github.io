@@ -32,6 +32,24 @@ function useMastheadState() {
   return state;
 }
 
+/**
+ * Safari on iPhone colours its own bars after a narrow fixed element at the edge of the
+ * screen, never after one that fills it, and looks only when such an element appears.
+ * So each strip of the sheet's red appears once the sheet has come down to its edge.
+ */
+function tintBars(menu: HTMLDialogElement) {
+  const reached = (edges: 'top' | 'both') => {
+    if ('shown' in menu.dataset) menu.dataset.edges = edges;
+  };
+  window.setTimeout(() => {
+    if (menu.dataset.edges !== 'both') reached('top');
+  }, 120);
+  void Promise.all(menu.getAnimations().map(a => a.finished)).then(
+    () => reached('both'),
+    () => {} // Called back halfway.
+  );
+}
+
 /** Lets the sheet down. Caught on its way up, it turns round where it is. */
 function unroll(menu: HTMLDialogElement) {
   // The bar on the sheet lies on the one underneath, whatever happens to that later.
@@ -43,6 +61,7 @@ function unroll(menu: HTMLDialogElement) {
   void menu.offsetHeight; // The transition needs a rolled-up sheet to start from.
   menu.dataset.shown = '';
   delete menu.dataset.leaving;
+  tintBars(menu);
 
   const rose = menu.querySelector('img')!;
   rose.loading = 'eager';
@@ -60,6 +79,7 @@ async function rollUp(menu: HTMLDialogElement) {
   if (!menu.open) return;
   menu.dataset.leaving = '';
   delete menu.dataset.shown;
+  delete menu.dataset.edges;
   menu.close();
   menu.inert = true;
   await Promise.allSettled(menu.getAnimations().map(a => a.finished));
@@ -149,6 +169,8 @@ export function Masthead({ name }: { name: string }) {
           />
         </div>
         <LocaleMenu className={styles.menuFoot} opens="up" />
+        <span className={styles.edge} />
+        <span className={styles.edge} />
       </dialog>
     </header>
   );

@@ -44,7 +44,7 @@
   animation: open 1.5s 1.4s var(--ease-out) backwards;
 }
 
-.plate:has([data-entrance='now']) .rim {
+.plate:has([data-entrance='now']) :is(.beneath, .rim) {
   animation: surface 0.3s 1.4s backwards;
 }
 
