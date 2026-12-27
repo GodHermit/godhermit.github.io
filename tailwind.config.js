@@ -1,20 +1,26 @@
-import { heroui } from "@heroui/react";
-
 /** @type {import('tailwindcss').Config} */
 const config = {
-  content: [
-    './src/**/*.{js,ts,jsx,tsx,mdx}',
-    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
-      minHeight: {
-        screen: ['100vh', '100svh'],
+      colors: {
+        parchment: 'var(--parchment)',
+        ivory: 'var(--ivory)',
+        red: 'var(--red)',
+        lavender: 'var(--lavender)',
+        mist: 'var(--mist)',
+        sage: 'var(--sage)',
+        ink: 'var(--ink)',
+        charcoal: 'var(--charcoal)',
+      },
+      fontFamily: {
+        display: 'var(--font-display)',
+        sans: 'var(--font-sans)',
+        mono: 'var(--font-mono)',
+        hand: 'var(--font-hand)',
       },
     },
   },
-  darkMode: 'class',
-  plugins: [heroui()],
 };
 
 export default config;

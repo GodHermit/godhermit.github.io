@@ -1,0 +1,38 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  display: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* A companion to the system cursor, never a replacement for it. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor {
+    display: block;
+  }
+}
+
+.ring {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  opacity: 0;
+  scale: 0.7;
+  transition:
+    scale 0.6s var(--ease-out),
+    opacity 0.4s;
+}
+
+.cursor[data-mode='idle'] .ring {
+  opacity: 0.45;
+}
+
+.cursor[data-mode='link'] .ring {
+  opacity: 0.9;
+  scale: 1.35;
+}

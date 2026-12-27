@@ -7,4 +7,4 @@ export const languages: Record<(typeof LOCALES)[number], string> = {
   uk: 'Українська',
   ro: 'Română',
   it: 'Italiano',
-}
+};

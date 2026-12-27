@@ -1,29 +1,113 @@
 {
-  "bio": {
-    "greeting": "Hi! I'm Oleh Proidakov 🌹",
-    "descriptions": [
-      "Frontend Developer",
-      "Passionate Problem Solver",
-      "Digital Innovator",
-      "Tech Enthusiast",
-      "Web3 Explorer",
-      "Creative Developer",
-      "Software Engineer",
-      "React Specialist",
-      "CSS Wizard",
-      "Agile Team Player"
+  "meta": {
+    "title": "Oleh Proidakov, Full-Stack Developer",
+    "description": "Oleh Proidakov is a full-stack developer with 4+ years of experience and a focus on the backend: APIs, data and beautiful system design.",
+    "social": "4+ years of experience, with a focus on the backend: APIs, data and beautiful system design.",
+    "imageAlt": "Oleh Proidakov, Full-Stack Developer. A near-black rose on a red panel."
+  },
+  "nav": {
+    "label": "Main",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact",
+    "skip": "Skip to content",
+    "language": "Language",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Back to the top"
+  },
+  "rail": {
+    "scroll": "Scroll down"
+  },
+  "hero": {
+    "titleA": "About",
+    "titleB": "Me",
+    "lead": "Full-stack developer with a focus on the backend. I design the APIs, data and logic of a product, and build the interface on top.",
+    "bioA": "I have 4+ years of experience on both sides of the web: React and Next.js in front, NestJS, PostgreSQL and Kafka behind.",
+    "bioB": "What I care about most is the system itself: how it is divided, how its parts talk to each other, and whether the whole is beautiful.",
+    "stack": "Tech Stack",
+    "phrases": [
+      "To exist is one thing. To define your own existence is another.",
+      "A curious mind in an ever-changing world.",
+      "Freedom, individuality, and the power of ideas.",
+      "I have a weakness for beautiful systems.",
+      "I ask “why” before I ask “how”."
     ],
-    "ageLabel": "Age",
-    "emailLabel": "Email",
-    "githubLabel": "GitHub",
-    "linkedinLabel": "LinkedIn",
-    "telegramLabel": "Telegram",
-    "contactButton": "Contact now!",
-    "languages": {
-      "en": "English",
-      "uk": "Ukrainian",
-      "it": "Italian",
-      "ro": "Romanian"
+    "more": "System design",
+    "roseAlt": "Near-black, wine-red rose in full bloom on a long, thorned stem with dark leaves"
+  },
+  "beyond": {
+    "titleA": "System",
+    "titleB": "Design",
+    "lead": "Black at a glance, red under the glass. I want a system to be beautiful all the way down, including the parts nobody will see.",
+    "plate": "Fig. 1",
+    "hint": "Move the glass to see what makes it beautiful",
+    "reveal": "Show layers",
+    "conceal": "Hide layers",
+    "roseAlt": "Near-black rose with wine-red petals, seen from the front. Under the magnifying glass it turns bright red.",
+    "noteA": "One clear shape",
+    "noteB": "Honest names",
+    "noteC": "Nothing extra",
+    "noteD": "Room to grow",
+    "shapeTitle": "Shape first",
+    "shape": "Before I write code, I look for the shape: which parts exist, what each one owns and how they talk. If I cannot draw it simply, I keep looking.",
+    "clueTitle": "Ugliness is a clue",
+    "clue": "An ugly spot usually hides a real problem, such as a rule in the wrong place or two parts that know too much about each other. I fix the cause.",
+    "failureTitle": "Beautiful when it breaks",
+    "failure": "Failure is part of the design. When one part stops, the others keep working and the system says clearly what happened.",
+    "belief": "“Beauty is the first test.”",
+    "beliefBy": "G. H. Hardy, A Mathematician’s Apology, 1940",
+    "margin": "one part, one job"
+  },
+  "craft": {
+    "titleA": "Tech",
+    "titleB": "Stack",
+    "lead": "The stack is drawn as one plant. The bloom is the interface, the stem carries logic and messages, the root holds data and servers.",
+    "bloom": "Bloom",
+    "stem": "Stem",
+    "root": "Root",
+    "note": {
+      "react": "Builds interfaces from small parts that update when the data changes.",
+      "next": "Adds routing and server rendering to React, so pages arrive ready to read.",
+      "typescript": "Adds types to JavaScript, so many mistakes show up before the code runs.",
+      "node": "Runs JavaScript on the server, for APIs and real-time work.",
+      "nest": "Gives a Node.js backend a clear structure: modules, validation, access rules.",
+      "kafka": "Carries events between services and stores them, so they can be read again.",
+      "web3": "Wallets and smart contracts: payments and agreements that run on a blockchain.",
+      "postgres": "Stores related data and protects it with constraints and transactions.",
+      "redis": "Keeps data in memory for caching, queues and fast lookups.",
+      "linux": "The operating system under the servers, from a small VPS to a large cloud.",
+      "devops": "Automates the way from a commit to a running release, then watches over it."
     }
+  },
+  "projects": {
+    "title": "Built by Me",
+    "lead": "I was curious how these work, so I built them myself.",
+    "turingTitle": "Turing Machine Simulator",
+    "turing": "The tape above counts in binary, one step at a time. In the full version you choose the alphabet, the input and the instructions.",
+    "turingFigure": "A Turing machine counting in binary",
+    "run": "Run",
+    "pause": "Pause",
+    "step": "Step",
+    "state": "State",
+    "tupperTitle": "Tupper’s Formula Plotter",
+    "tupper": "With the right number k, Tupper’s formula draws any 106 × 17 picture. This k draws “Oleh was here”. In the full version you draw a picture and get its k.",
+    "tupperFigure": "The plot of Tupper’s formula at height k, spelling “Oleh was here”",
+    "live": "Open",
+    "source": "Source",
+    "all": "More on GitHub",
+    "enigmaTitle": "Enigma Machine",
+    "enigma": "Type a message and three rotors encipher it. The full version also breaks ciphers: it solved a 300-letter message without the key in 30 seconds, on a Mac with an Apple GPU.",
+    "enigmaInput": "Message, letters A–Z only",
+    "enigmaOutput": "Ciphertext"
+  },
+  "contact": {
+    "titleA": "Write",
+    "titleB": "to me",
+    "lead": "Write to me about an idea, a collaboration, or how something on this page works.",
+    "write": "Send an email",
+    "elsewhere": "Profiles",
+    "roseAlt": "Large near-black rose with wine-red petals, fully open, seen from the front",
+    "top": "Back to the top"
   }
 }

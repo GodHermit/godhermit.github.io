@@ -1,0 +1,178 @@
+.contact {
+  display: flex;
+  flex-direction: column;
+  padding: 5rem var(--gutter) 2rem;
+  color: var(--ivory);
+  --hairline: rgb(241 233 221 / 0.45);
+}
+
+.title {
+  position: relative;
+  z-index: 3;
+  font-size: 25vw;
+}
+
+.titleB {
+  margin-left: calc(7vw - 0.4em);
+  white-space: nowrap;
+}
+
+.titleB em {
+  font-size: 0.8em;
+}
+
+.compass {
+  position: absolute;
+  top: 34vw;
+  left: 18vw;
+  width: 110vw;
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 1.4;
+  opacity: 0.5;
+}
+
+.letter {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  margin-top: 2.25rem;
+}
+
+.lead {
+  max-width: 19em;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.address {
+  font-size: clamp(1.5rem, 7.2vw, 3.25rem);
+  font-style: italic;
+  font-variation-settings: 'opsz' 160;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.rose {
+  z-index: 2;
+  right: -30vw;
+  bottom: 20rem;
+  width: 116vw;
+  --r: -10deg;
+}
+
+.petalA {
+  z-index: 2;
+  bottom: 21rem;
+  left: 4vw;
+  display: none;
+  width: 15vw;
+}
+
+.footer {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 2.5rem;
+  margin-top: calc(112vw + 3.5rem);
+}
+
+.links {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.links a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 0.8rem 0.7rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 1.25rem;
+  transition: padding 0.6s var(--ease-out);
+}
+
+.links a:hover {
+  padding-inline: 0.75rem 0;
+  font-style: italic;
+}
+
+.top {
+  justify-self: start;
+}
+
+@media (min-width: 768px) {
+  .rose {
+    right: -18vw;
+    bottom: 17rem;
+    width: 84vw;
+  }
+
+  .petalA {
+    display: block;
+    bottom: 29rem;
+    width: 10vw;
+  }
+
+  .footer {
+    margin-top: calc(72vw + 3.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact {
+    min-height: max(100svh, 58vw);
+    padding: 9vw var(--gutter) 2.5rem calc(var(--rail) + var(--gutter));
+  }
+
+  .title {
+    font-size: 16vw;
+  }
+
+  .titleB {
+    margin-left: calc(5vw - 0.4em);
+  }
+
+  .compass {
+    top: 7vw;
+    right: 1vw;
+    left: auto;
+    width: 47vw;
+  }
+
+  .rose {
+    right: -11vw;
+    bottom: -11vw;
+    width: 58vw;
+    --r: -10deg;
+  }
+
+  .petalA {
+    bottom: 15vw;
+    left: 43vw;
+    width: 8vw;
+  }
+
+  .letter {
+    gap: 1.4vw;
+    margin-top: 3vw;
+  }
+
+  .lead {
+    font-size: clamp(1.125rem, 1.5vw, 1.75rem);
+  }
+
+  .address {
+    font-size: 2.9vw;
+  }
+
+  .footer {
+    grid-template-columns: 24vw;
+    margin-top: auto;
+    padding-top: 6vw;
+  }
+}

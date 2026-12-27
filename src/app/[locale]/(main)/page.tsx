@@ -1,139 +1,24 @@
-'use client';
+import { setRequestLocale } from 'next-intl/server';
+import { Beyond } from '@/components/sections/Beyond';
+import { Contact } from '@/components/sections/Contact';
+import { Craft } from '@/components/sections/Craft';
+import { Hero } from '@/components/sections/Hero';
+import { LOCALES } from '@/constants/i18n';
 
-import { Button } from '@heroui/button';
-import {
-  Card,
-  CardBody,
-  CardFooter,
-  CardHeader,
-  Divider,
-  Link,
-} from '@heroui/react';
-import {
-  CakeIcon,
-  CalendarIcon,
-  GithubIcon,
-  LinkedinIcon,
-  MailIcon,
-  SendIcon,
-} from 'lucide-react';
-import { useMessages, useTranslations } from 'next-intl';
-import { useMemo } from 'react';
-import { Typewriter } from 'react-simple-typewriter';
-
-const BIRTHDAY = new Date('06 Nov 2003');
-
-const iconClassnames =
-  'text-default-400 w-4 h-4 sm:w-[1.375rem] sm:h-[1.375rem] dark:text-default-300';
-
-export default function HomePage() {
-  const t = useTranslations('bio');
-  const messages = useMessages();
-
-  const years = useMemo(() => {
-    return new Date(Date.now() - BIRTHDAY.getTime()).getUTCFullYear() - 1970;
-  }, []);
-
-  const isBirthday = useMemo(() => {
-    return (
-      new Date().getMonth() === BIRTHDAY.getMonth() &&
-      new Date().getDate() === BIRTHDAY.getDate()
-    );
-  }, []);
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: (typeof LOCALES)[number] }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
 
   return (
-    <Card className="relative z-10 w-full mx-4 max-w-max shadow-2xl">
-      <CardHeader className="flex items-center gap-3 px-3 pt-4">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-xl sm:text-2xl font-bold">{t('greeting')}</h1>
-          <p className="leading-6 min-h-6 text-default-400 text-sm sm:text-base dark:text-default-300">
-            <span>
-              <Typewriter
-                words={Object.keys(messages.bio.descriptions).map(key =>
-                  t(`descriptions.${key}`)
-                )}
-                loop
-                delaySpeed={5000}
-              />
-            </span>
-          </p>
-        </div>
-      </CardHeader>
-      <Divider />
-      <CardBody className="grid grid-cols-[auto,1fr] gap-y-4 gap-x-4 sm:gap-x-6 text-default-400 overflow-hidden dark:text-default-300">
-        <b className="flex items-center gap-2 sm:gap-3">
-          <CalendarIcon className={iconClassnames} /> {t('ageLabel')}:
-        </b>{' '}
-        <p className="flex items-baseline gap-2 text-foreground col-span-2 -mt-3 sm:mt-0 pl-6 sm:pl-0 sm:col-span-1">
-          {years}
-          {isBirthday && (
-            <CakeIcon width={20} height={20} className="translate-y-0.5" />
-          )}
-        </p>
-        <Divider className="col-span-2 w-auto -mx-3" />
-        <b className="flex items-center gap-2 sm:gap-3">
-          <MailIcon className={iconClassnames} /> {t('emailLabel')}:
-        </b>{' '}
-        <Link
-          href="mailto:oleh.proidakov@gmail.com"
-          isExternal
-          showAnchorIcon
-          color="foreground"
-          className="col-span-2 -mt-3 sm:mt-0 pl-6 sm:pl-0 sm:col-span-1"
-        >
-          oleh.proidakov@gmail.com
-        </Link>
-        <Divider className="col-span-2 w-auto -mx-3" />
-        <b className="flex items-center gap-2 sm:gap-3">
-          <GithubIcon className={iconClassnames} /> {t('githubLabel')}:
-        </b>{' '}
-        <Link
-          href="https://github.com/GodHermit"
-          isExternal
-          showAnchorIcon
-          color="foreground"
-          className="col-span-2 -mt-3 sm:mt-0 pl-6 sm:pl-0 sm:col-span-1"
-        >
-          @GodHermit
-        </Link>
-        <b className="flex items-center gap-2 sm:gap-3">
-          <LinkedinIcon className={iconClassnames} /> {t('linkedinLabel')}:
-        </b>{' '}
-        <Link
-          href="https://www.linkedin.com/in/oleh-proidakov/"
-          isExternal
-          showAnchorIcon
-          color="foreground"
-          className="col-span-2 -mt-3 sm:mt-0 pl-6 sm:pl-0 sm:col-span-1"
-        >
-          in/oleh-proidakov
-        </Link>
-        <b className="flex items-center gap-2 sm:gap-3">
-          <SendIcon className={iconClassnames} /> {t('telegramLabel')}:
-        </b>{' '}
-        <Link
-          href="https://t.me/GodHermit"
-          isExternal
-          showAnchorIcon
-          color="foreground"
-          className="col-span-2 -mt-3 sm:mt-0 pl-6 sm:pl-0 sm:col-span-1"
-        >
-          @GodHermit
-        </Link>
-      </CardBody>
-      <CardFooter>
-        <Button
-          as={Link}
-          variant="bordered"
-          className="w-full"
-          fullWidth
-          href="https://tally.so/r/wQdPQk"
-          target="_blank"
-          startContent={<MailIcon width={18} height={18} />}
-        >
-          {t('contactButton')}
-        </Button>
-      </CardFooter>
-    </Card>
+    <>
+      <Hero />
+      <Beyond />
+      <Craft />
+      <Contact />
+    </>
   );
 }

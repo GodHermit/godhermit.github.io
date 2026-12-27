@@ -1,29 +1,113 @@
 {
-  "bio": {
-    "greeting": "Salut! Sunt Oleh Proidakov 🌹",
-    "descriptions": [
-      "Dezvoltator Frontend",
-      "Rezolvator de Probleme",
-      "Inovator Digital",
-      "Entuziast Tehnologic",
-      "Explorator Web3",
-      "Dezvoltator Creativ",
-      "Inginer Software",
-      "Specialist React",
-      "Vrăjitor CSS",
-      "Jucător de Echipa"
+  "meta": {
+    "title": "Oleh Proidakov, dezvoltator Full-Stack",
+    "description": "Oleh Proidakov, dezvoltator Full-Stack cu accent pe backend. 4+ ani de experiență cu API-uri, date și sisteme frumos proiectate.",
+    "social": "4+ ani de experiență, cu accent pe backend: API-uri, date și sisteme frumos proiectate.",
+    "imageAlt": "Oleh Proidakov, dezvoltator Full-Stack. Un trandafir aproape negru pe fundal roșu."
+  },
+  "nav": {
+    "label": "Principală",
+    "projects": "Proiecte",
+    "about": "Despre",
+    "contact": "Contact",
+    "skip": "Sari la conținut",
+    "language": "Limbă",
+    "menu": "Meniu",
+    "close": "Închide",
+    "home": "Înapoi la început"
+  },
+  "rail": {
+    "scroll": "Derulează"
+  },
+  "hero": {
+    "titleA": "Despre",
+    "titleB": "mine",
+    "lead": "Dezvoltator full-stack cu accent pe backend. Proiectez API-urile, datele și logica unui produs, apoi construiesc interfața peste ele.",
+    "bioA": "Am 4+ ani de experiență pe ambele părți ale webului: React și Next.js în față, NestJS, PostgreSQL și Kafka în spate.",
+    "bioB": "Cel mai mult îmi pasă de sistemul în sine: cum e împărțit, cum comunică părțile lui și dacă întregul e frumos.",
+    "stack": "Stack tehnic",
+    "phrases": [
+      "Să exiști e una. Să-ți definești propria existență e alta.",
+      "O minte curioasă într-o lume mereu în schimbare.",
+      "Libertate, individualitate și puterea ideilor.",
+      "Am o slăbiciune pentru sistemele frumoase.",
+      "Întreb „de ce” înainte să întreb „cum”."
     ],
-    "ageLabel": "Vârsta",
-    "emailLabel": "Email",
-    "githubLabel": "GitHub",
-    "linkedinLabel": "LinkedIn",
-    "telegramLabel": "Telegram",
-    "contactButton": "Contactează-mă acum!",
-    "languages": {
-      "en": "Engleză",
-      "uk": "Ucraineană",
-      "it": "Italiană",
-      "ro": "Română"
+    "more": "Proiectare software",
+    "roseAlt": "Trandafir aproape negru, cu petale vișinii, complet înflorit, pe o tulpină lungă cu spini și frunze închise la culoare"
+  },
+  "beyond": {
+    "titleA": "Proiectare",
+    "titleB": "software",
+    "lead": "De departe trandafirul e negru, sub lupă e roșu. Vreau ca un sistem să fie frumos până la capăt, chiar și acolo unde nu se uită nimeni.",
+    "plate": "Fig. 1",
+    "hint": "Mișcă lupa și vezi ce îl face frumos",
+    "reveal": "Arată straturile",
+    "conceal": "Ascunde straturile",
+    "roseAlt": "Trandafir aproape negru, cu petale vișinii, văzut din față. Sub lupă devine roșu aprins.",
+    "noteA": "O formă clară",
+    "noteB": "Nume oneste",
+    "noteC": "Nimic în plus",
+    "noteD": "Spațiu de creștere",
+    "shapeTitle": "Întâi forma",
+    "shape": "Înainte să scriu cod, caut forma: ce părți există, de ce răspunde fiecare și cum comunică. Dacă nu o pot desena simplu, caut mai departe.",
+    "clueTitle": "Urâtul e un indiciu",
+    "clue": "Un loc urât ascunde de obicei o problemă reală: o regulă pusă greșit sau două părți care știu prea multe una despre alta. Repar cauza.",
+    "failureTitle": "Frumos și când cade",
+    "failure": "Eșecul e luat în calcul încă din proiectare. Când o parte se oprește, celelalte merg mai departe, iar sistemul spune clar ce s-a întâmplat.",
+    "belief": "„Frumusețea este primul test.”",
+    "beliefBy": "G. H. Hardy, A Mathematician’s Apology, 1940",
+    "margin": "un singur rol"
+  },
+  "craft": {
+    "titleA": "Stack",
+    "titleB": "tehnic",
+    "lead": "Stackul e desenat ca o plantă. Floarea e interfața, tulpina poartă logica și mesajele, rădăcina ține datele și serverele.",
+    "bloom": "Floare",
+    "stem": "Tulpină",
+    "root": "Rădăcină",
+    "note": {
+      "react": "Construiește interfețe din părți mici, care se actualizează odată cu datele.",
+      "next": "Adaugă la React rutare și randare pe server, așa că paginile ajung gata de citit.",
+      "typescript": "Adaugă tipuri la JavaScript, așa că multe greșeli apar înainte de rulare.",
+      "node": "Rulează JavaScript pe server, pentru API-uri și lucru în timp real.",
+      "nest": "Dă unui backend Node.js o structură clară: module, validare, drepturi de acces.",
+      "kafka": "Transportă evenimente între servicii și le păstrează, ca să poată fi recitite.",
+      "web3": "Portofele și contracte inteligente: plăți și acorduri care rulează pe blockchain.",
+      "postgres": "Păstrează date legate între ele și le protejează prin constrângeri și tranzacții.",
+      "redis": "Ține datele în memorie pentru cache, cozi și acces rapid.",
+      "linux": "Sistemul de operare al serverelor, de la un VPS mic la un cloud mare.",
+      "devops": "Automatizează drumul de la commit la lansare, apoi supraveghează versiunea lansată."
     }
+  },
+  "projects": {
+    "title": "Create de mine",
+    "lead": "Eram curios cum funcționează, așa că le-am construit chiar eu.",
+    "turingTitle": "Simulator de mașină Turing",
+    "turing": "Banda de mai sus numără în binar, pas cu pas. În versiunea completă alegi alfabetul, datele de intrare și instrucțiunile.",
+    "turingFigure": "O mașină Turing care numără în binar",
+    "run": "Pornește",
+    "pause": "Pauză",
+    "step": "Pas",
+    "state": "Stare",
+    "tupperTitle": "Graficul formulei lui Tupper",
+    "tupper": "Cu numărul k potrivit, formula lui Tupper desenează orice imagine de 106 × 17. Acest k desenează „Oleh was here”. În versiunea completă desenezi o imagine și îi afli k-ul.",
+    "tupperFigure": "Graficul formulei lui Tupper la înălțimea k, cu textul „Oleh was here”",
+    "live": "Deschide",
+    "source": "Cod",
+    "all": "Mai multe pe GitHub",
+    "enigmaTitle": "Mașina Enigma",
+    "enigma": "Scrie un mesaj și trei rotoare îl cifrează. Versiunea completă sparge și cifruri: a descifrat fără cheie un mesaj de 300 de litere în 30 de secunde, pe un Mac cu GPU Apple.",
+    "enigmaInput": "Mesaj, doar litere A–Z",
+    "enigmaOutput": "Text cifrat"
+  },
+  "contact": {
+    "titleA": "Lasă",
+    "titleB": "un mesaj",
+    "lead": "Scrie-mi despre o idee, o colaborare sau despre cum funcționează ceva de pe această pagină.",
+    "write": "Trimite un e-mail",
+    "elsewhere": "Profiluri",
+    "roseAlt": "Trandafir mare, aproape negru, cu petale vișinii, complet deschis, văzut din față",
+    "top": "Înapoi sus"
   }
 }

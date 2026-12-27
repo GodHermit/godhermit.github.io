@@ -1,0 +1,113 @@
+/* How far the light has come, for the masks below. */
+@property --lit {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 145%;
+}
+
+/*
+ * Three nested boxes so that independent movements never fight over `transform`:
+ * figure → scroll parallax, drift → pointer, img → its resting pose (--r / --flip).
+ */
+.specimen {
+  position: absolute;
+  pointer-events: none;
+}
+
+.drift {
+  width: 100%;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  rotate: var(--r, 0deg);
+  scale: var(--flip, 1) 1;
+  transform-origin: var(--foot, 50% 50%);
+  user-select: none;
+}
+
+/*
+ * Entrances. A script holds back what is still below the fold (`waiting`) and lets it
+ * in when the reader gets there (`now`). Without one, everything is simply there.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .image[data-entrance='waiting'] {
+    opacity: 0;
+  }
+
+  .image[data-sways] {
+    transform-origin: var(--foot, 50% 100%);
+    /* The same delay as below, or it would skip ahead when the entrance ends. */
+    animation: sway 11s 3s ease-in-out infinite;
+  }
+
+  .image[data-entrance='now'] {
+    animation: appear 1.8s var(--ease-out) backwards;
+  }
+
+  .image[data-entrance='now'][data-enters='foot'] {
+    mask-image: linear-gradient(
+      to top,
+      #000 calc(var(--lit) - 45%),
+      transparent var(--lit)
+    );
+    animation: kindle 2.8s 0.3s cubic-bezier(0.4, 0, 0.25, 1) backwards;
+  }
+
+  .image[data-entrance='now'][data-enters='heart'] {
+    mask-image: radial-gradient(
+      circle farthest-corner at 55% 28%,
+      #000 calc(var(--lit) - 45%),
+      transparent var(--lit)
+    );
+    animation: kindle 3s cubic-bezier(0.3, 0, 0.3, 1) backwards;
+  }
+
+  .image[data-sways][data-entrance='now'][data-enters='foot'] {
+    animation:
+      kindle 2.8s 0.3s cubic-bezier(0.4, 0, 0.25, 1) backwards,
+      sway 11s 3s ease-in-out infinite;
+  }
+
+  .image[data-sways][data-entrance='now'][data-enters='heart'] {
+    animation:
+      kindle 3s cubic-bezier(0.3, 0, 0.3, 1) backwards,
+      sway 11s 3s ease-in-out infinite;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    filter: brightness(0.3);
+    rotate: calc(var(--r, 0deg) - 7deg);
+  }
+}
+
+@keyframes kindle {
+  from {
+    --lit: 0%;
+    filter: brightness(0.25);
+    opacity: 0;
+  }
+  /* Still dark here. Safari on iPhone may show a picture a moment before its mask. */
+  8% {
+    opacity: 1;
+  }
+  to {
+    --lit: 145%;
+    filter: brightness(1);
+  }
+}
+
+@keyframes sway {
+  25% {
+    rotate: calc(var(--r, 0deg) + 0.55deg);
+  }
+  75% {
+    rotate: calc(var(--r, 0deg) - 0.55deg);
+  }
+}

@@ -1,0 +1,279 @@
+.craft {
+  padding: 5rem var(--gutter) 7rem;
+}
+
+.title {
+  font-size: 25vw;
+}
+
+.titleB {
+  margin-left: calc(9vw - 0.4em);
+}
+
+.lead {
+  max-width: 23em;
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------- the plant */
+
+/*
+ * One line from the flower to the roots. The stalk in the picture thins out to exactly
+ * --line, and the roots begin with it, so everything is measured in the flower.
+ */
+.plant {
+  --axis: 3.25rem;
+  --bloom: 40vw;
+  --line: max(0.9px, var(--bloom) * 0.00507);
+  --spread: calc(var(--bloom) * 3.606);
+  position: relative;
+  margin-top: 3rem;
+  padding-top: 68vw;
+  padding-bottom: calc(var(--spread) * 0.375 + 1.5rem);
+}
+
+/* Hung so that the end of its stem stands exactly on the axis, and turns about it. */
+.crown {
+  top: 0;
+  left: calc(var(--axis) - var(--bloom) * 0.52574);
+  width: var(--bloom);
+}
+
+.crown img {
+  --foot: 52.574% 100%;
+}
+
+.axis {
+  position: absolute;
+  top: calc(var(--bloom) * 1.57);
+  bottom: calc(var(--spread) * 0.375 - 1px);
+  left: calc(var(--axis) - 5px);
+  width: 10px;
+  /* Starts a little inside the end of the stalk and comes in as that thins out. */
+  mask-image: linear-gradient(transparent, #000 calc(var(--bloom) * 0.025));
+}
+
+.axis svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.axis path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--line);
+  vector-effect: non-scaling-stroke;
+}
+
+.anatomy {
+  position: relative;
+  display: grid;
+  gap: 2.75rem;
+}
+
+.organ {
+  position: relative;
+  padding-left: calc(var(--axis) + 2.4rem);
+}
+
+/* A twig: leaves the stem along it, bends over, and ends in a hairline. */
+.branch {
+  position: absolute;
+  top: calc(var(--size) * 0.62);
+  left: var(--axis);
+  width: 1.8rem;
+  transform-origin: left;
+}
+
+.branch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: var(--ink);
+  translate: 0 -11%;
+}
+
+.entry {
+  display: grid;
+  justify-items: start;
+}
+
+.sm {
+  --size: 13.5vw;
+}
+
+.md {
+  --size: 15vw;
+}
+
+.lg {
+  --size: 17vw;
+}
+
+.xl {
+  --size: 20vw;
+}
+
+.name {
+  font-size: var(--size);
+  font-variation-settings: 'opsz' 300;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.part {
+  margin-top: 0.5rem;
+}
+
+.note {
+  max-width: 19em;
+  margin-top: 0.35rem;
+  line-height: 1.42;
+}
+
+.roots {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--axis) - var(--spread) / 2);
+  width: var(--spread);
+  max-width: none;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .sm,
+  .md,
+  .lg,
+  .xl {
+    --size: 13vw;
+  }
+
+  .plant {
+    --axis: 6rem;
+    --bloom: 28vw;
+    padding-top: 48vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .craft {
+    padding: 10vw var(--gutter) 13vw calc(var(--rail) + var(--gutter));
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  /* As large as it can be with the whole second word clear of the flower. */
+  .title {
+    font-size: 13vw;
+  }
+
+  .titleB {
+    margin-left: calc(10vw - 0.4em);
+  }
+
+  .lead {
+    max-width: 17em;
+    margin: 0 2vw 2.4vw 0;
+    font-size: clamp(1.125rem, 1.5vw, 1.75rem);
+  }
+
+  .plant {
+    --axis: 50%;
+    --bloom: 24vw;
+    margin-top: 0;
+    padding-top: 39vw;
+  }
+
+  .anatomy {
+    display: block;
+  }
+
+  .organ {
+    width: 50%;
+    padding: 0;
+  }
+
+  /* Names overlap vertically across the stem, like alternate leaves. */
+  .organ + .organ {
+    margin-top: -1.5vw;
+  }
+
+  .right {
+    margin-left: auto;
+    padding-left: 6.5vw;
+  }
+
+  .left {
+    padding-right: 6.5vw;
+  }
+
+  .left .entry {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .branch {
+    left: 0;
+    width: 5vw;
+  }
+
+  .left .branch {
+    right: 0;
+    left: auto;
+    transform-origin: right;
+  }
+
+  .left .branch svg {
+    scale: -1 1;
+  }
+
+  .sm {
+    --size: 7.6vw;
+  }
+
+  .md {
+    --size: 8.6vw;
+  }
+
+  .lg {
+    --size: 9.6vw;
+  }
+
+  .xl {
+    --size: 12vw;
+  }
+
+  .name {
+    transition:
+      font-style 0s,
+      letter-spacing 0.7s var(--ease-out);
+  }
+
+  .note {
+    max-width: 17em;
+    font-size: clamp(1rem, 1.16vw, 1.375rem);
+  }
+
+  .branch {
+    transition: scale 0.7s var(--ease-out);
+  }
+
+  .organ:hover .name {
+    font-style: italic;
+    letter-spacing: -0.03em;
+  }
+
+  .organ:hover .branch {
+    scale: 1.09 1;
+  }
+}

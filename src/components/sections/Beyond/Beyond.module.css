@@ -1,0 +1,340 @@
+.beyond {
+  padding: 5rem var(--gutter) 6rem;
+}
+
+.title {
+  position: relative;
+  z-index: 3;
+  font-size: 19vw;
+}
+
+.titleB {
+  margin-left: calc(4vw - 0.4em);
+  white-space: nowrap;
+}
+
+.titleB em {
+  font-size: 0.86em;
+}
+
+.lead {
+  max-width: 23em;
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.plate {
+  position: relative;
+  margin: 3.5rem -0.5rem 0;
+  --glass: 21vw;
+}
+
+.lavender {
+  top: -8%;
+  right: -12%;
+  width: 82%;
+  height: 92%;
+  rotate: 2deg;
+}
+
+.mist {
+  bottom: 9%;
+  left: -14%;
+  width: 62%;
+  height: 24%;
+  rotate: -3deg;
+}
+
+.note {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 0.9rem;
+  max-width: 22em;
+  margin-top: 3.5rem;
+}
+
+.note p {
+  font-size: 1.25rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.clue {
+  margin-left: auto;
+  width: 82%;
+}
+
+.pressed {
+  position: relative;
+  height: 118vw;
+  margin-top: 4rem;
+}
+
+.pressedSheet {
+  inset: 0 8% 0 4%;
+  rotate: -2.5deg;
+}
+
+/* Exactly the picture's place and proportions on the sheet. */
+.mount {
+  position: absolute;
+  top: 7%;
+  left: 14%;
+  width: 74%;
+  aspect-ratio: 928 / 1480;
+}
+
+.pressedRose {
+  inset: 0;
+  --r: 176deg;
+}
+
+/* Linen tape, pinked at the ends, pressed down across the stem. */
+.strap {
+  position: absolute;
+  z-index: 1;
+  width: 20.3%;
+  aspect-ratio: 4.4;
+  filter: drop-shadow(0 1px 1.5px rgb(40 30 28 / 0.4));
+}
+
+.strap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      90deg,
+      transparent 38%,
+      rgb(60 45 38 / 0.16) 44%,
+      rgb(255 250 240 / 0.5) 50%,
+      rgb(60 45 38 / 0.14) 57%,
+      transparent 63%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(90 70 55 / 0.07) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(rgb(90 70 55 / 0.07) 0 1px, transparent 1px 3px),
+    #eadfca;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    97% 12.5%,
+    100% 25%,
+    97% 37.5%,
+    100% 50%,
+    97% 62.5%,
+    100% 75%,
+    97% 87.5%,
+    100% 100%,
+    0 100%,
+    3% 87.5%,
+    0 75%,
+    3% 62.5%,
+    0 50%,
+    3% 37.5%,
+    0 25%,
+    3% 12.5%
+  );
+}
+
+/* Each is centred on the stem and laid square to it. */
+.strapA {
+  top: 61.05%;
+  left: 33.25%;
+  rotate: -14deg;
+}
+
+.strapB {
+  top: 91.25%;
+  left: 48.4%;
+  rotate: 3deg;
+}
+
+.margin {
+  position: absolute;
+  bottom: 7%;
+  left: 9%;
+  rotate: -5deg;
+}
+
+.belief {
+  position: relative;
+  z-index: 3;
+  margin: 4.5rem -0.5rem 0;
+  rotate: -1.4deg;
+}
+
+.quote {
+  display: grid;
+  gap: 1.1rem;
+  align-content: center;
+  height: 100%;
+  padding: 2.6rem 1.75rem 2.7rem;
+  color: var(--ivory);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.quoteText {
+  font-size: 1.625rem;
+  font-style: italic;
+  font-variation-settings: 'opsz' 120;
+  line-height: 1.2;
+}
+
+.quoteBy {
+  letter-spacing: 0.1em;
+  opacity: 0.78;
+}
+
+/* A and C hang on their neighbours, not on the section: the copy changes
+   length with the language, and a petal must never land on it. */
+.petalA {
+  top: 30%;
+  right: -3vw;
+  width: 22vw;
+}
+
+.petalC {
+  top: 1.5rem;
+  right: calc(100% + 1.5vw);
+  width: 14vw;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 17vw;
+  }
+
+  /* The copy marks where the quote breaks; phones are too narrow for it. */
+  .quoteText {
+    white-space: pre-line;
+  }
+}
+
+@media (min-width: 1024px) {
+  .beyond {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 1.5vw;
+    padding: 11vw var(--gutter) 13vw calc(var(--rail) + var(--gutter));
+  }
+
+  .head {
+    position: relative;
+    z-index: 3;
+    display: contents;
+  }
+
+  .title {
+    grid-area: 1 / 1 / 2 / 13;
+    font-size: 15.4vw;
+  }
+
+  .titleB {
+    margin-left: calc(13vw - 0.4em);
+  }
+
+  .lead {
+    z-index: 3;
+    grid-area: 2 / 1 / 3 / 5;
+    align-self: start;
+    max-width: 17.5em;
+    margin-top: 7vw;
+    font-size: clamp(1.125rem, 1.5vw, 1.75rem);
+  }
+
+  .plate {
+    grid-area: 2 / 6 / 4 / 13;
+    margin: -1vw -1vw 0 0;
+    --glass: 9.6vw;
+  }
+
+  .lavender {
+    top: -9%;
+    right: -14%;
+    width: 72%;
+    height: 96%;
+  }
+
+  .mist {
+    bottom: 5%;
+    left: -16%;
+    width: 46%;
+    height: 21%;
+  }
+
+  .note {
+    margin: 0;
+  }
+
+  .note p {
+    font-size: clamp(1.125rem, 1.42vw, 1.625rem);
+  }
+
+  .shape {
+    grid-area: 3 / 1 / 4 / 5;
+    align-self: end;
+    margin-left: 3vw;
+  }
+
+  .pressed {
+    grid-area: 4 / 2 / 7 / 7;
+    height: 46vw;
+    margin-top: 6vw;
+  }
+
+  .pressedSheet {
+    inset: 0 4vw 0 0;
+  }
+
+  .clue {
+    grid-area: 4 / 8 / 5 / 12;
+    width: auto;
+    margin-top: 13vw;
+    margin-left: 0;
+  }
+
+  .failure {
+    grid-area: 5 / 9 / 6 / 13;
+    margin-top: 5vw;
+  }
+
+  .belief {
+    grid-area: 6 / 6 / 7 / 13;
+    align-self: end;
+    height: 13vw;
+    margin: 4vw calc(var(--gutter) * -0.4) 0 -2vw;
+  }
+
+  .quote {
+    gap: 1.1vw;
+    padding: 0 3vw;
+  }
+
+  .quoteText {
+    font-size: 2.6vw;
+  }
+
+  .margin {
+    font-size: 1.75vw;
+  }
+
+  .petalA {
+    top: 6vw;
+    right: -1vw;
+    width: 10vw;
+  }
+
+  .petalC {
+    top: auto;
+    right: -4vw;
+    bottom: calc(100% + 2.5vw);
+    width: 9vw;
+  }
+}

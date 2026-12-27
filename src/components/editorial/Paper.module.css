@@ -1,0 +1,60 @@
+/* Colour runs on a little way into the sheet, the fibre ends exactly where the
+   sheet's own begins: a gap or an overlap would show as a line across the page. */
+.edge {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: max(100%, 1500px);
+  aspect-ratio: 3200 / 112;
+  pointer-events: none;
+  /* The sheet above throws a little shade on the one below. */
+  filter: drop-shadow(0 -3px 5px rgb(40 30 28 / 0.2));
+  /* …but not on the sheet it belongs to. */
+  clip-path: inset(-2rem 0 -1px);
+}
+
+.edge > svg,
+.edge > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.edge > div {
+  height: calc(100% + 2px);
+  padding-bottom: 2px;
+  /* The empty second layer is there for the colour, which takes its clip. */
+  background-image: url(../../assets/botanica/paper.avif), none;
+  background-position: 0 100%;
+  background-size: 540px;
+  background-origin: content-box;
+  background-clip: content-box, padding-box;
+}
+
+.scrap {
+  position: absolute;
+}
+
+.scrap > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 9px rgb(40 30 28 / 0.18));
+}
+
+.scrap > div {
+  position: relative;
+  height: 100%;
+}
+
+/* Shadow of a scrap that is still in the air. */
+.fall {
+  position: absolute;
+  inset: 3% 2%;
+  background: rgb(40 30 28 / 0.34);
+  filter: blur(22px);
+  opacity: 0.3;
+}

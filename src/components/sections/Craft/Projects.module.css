@@ -1,0 +1,304 @@
+.projects {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 6rem;
+  scroll-margin-top: 3rem;
+}
+
+.leaf {
+  display: none;
+}
+
+.header {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.title {
+  font-size: clamp(2.5rem, 11vw, 4rem);
+  font-variation-settings: 'opsz' 240;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+.sheet {
+  position: relative;
+  margin-inline: -0.5rem;
+}
+
+.enigma {
+  rotate: 0.6deg;
+}
+
+.turing {
+  rotate: -0.8deg;
+}
+
+.tupper {
+  rotate: 1deg;
+}
+
+.study {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  padding: 2.5rem 1.75rem 2.75rem;
+}
+
+.name {
+  font-size: 1.75rem;
+  font-variation-settings: 'opsz' 90;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.links {
+  display: flex;
+  align-items: start;
+  gap: 1.75rem;
+}
+
+.links a {
+  padding-block: 0.6rem 0.2rem;
+}
+
+.figure {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* Enigma: rotor windows, a line to type on, a line that answers */
+.rotors {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.rotor {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  aspect-ratio: 1 / 1.25;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+}
+
+.rotorLetter {
+  animation: click 0.32s var(--ease-out);
+}
+
+@keyframes click {
+  from {
+    transform: translateY(60%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotorLetter {
+    animation: none;
+  }
+}
+
+.keys,
+.cipher {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: clamp(1.0625rem, 1.5vw, 1.5rem);
+  letter-spacing: 0.08em;
+}
+
+.keys {
+  text-transform: uppercase;
+}
+
+.cipher {
+  border-bottom-color: var(--hairline);
+}
+
+.cipherLabel {
+  margin-top: 0.75rem;
+}
+
+/* Turing's tape */
+.tape {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  margin-top: 0.9rem;
+  border-block: 1px solid var(--ink);
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.25;
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 1.35vw, 1.375rem);
+}
+
+.cell + .cell {
+  border-left: 1px solid var(--hairline);
+}
+
+.head {
+  position: absolute;
+  top: -0.5rem;
+  bottom: -0.5rem;
+  left: 0;
+  width: calc(100% / 11);
+  border: 1.5px solid var(--ink);
+  transition: translate 0.38s var(--ease-out);
+}
+
+.head::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 1.5px;
+  height: 0.7rem;
+  background: var(--ink);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.4rem;
+}
+
+.controls span {
+  margin-right: auto;
+}
+
+.controls button {
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.controls button:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Tupper's plot */
+.plot {
+  width: 100%;
+  height: auto;
+}
+
+.plotFrame {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-width: 0.3;
+}
+
+.k {
+  font-size: 0.625rem;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+@media (min-width: 768px) {
+  .projects {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .header,
+  .enigma {
+    grid-column: 1 / -1;
+  }
+
+  /* The machine on the left, everything about it on the right. */
+  .wide {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 3rem;
+  }
+
+  .wide > * {
+    grid-column: 2;
+  }
+
+  .wide > .figure {
+    grid-row: 1 / 4;
+    grid-column: 1;
+  }
+
+  .study {
+    padding: 3rem 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .leaf {
+    top: calc(15vw + 5.5rem);
+    left: -0.5vw;
+    display: block;
+    width: 9vw;
+    --r: -28deg;
+  }
+
+  .projects {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2.5vw;
+    align-items: start;
+    margin-top: 12vw;
+  }
+
+  .header {
+    grid-column: 1 / 5;
+    gap: 1.5vw;
+    padding-top: 2.5vw;
+  }
+
+  .title {
+    font-size: 4.5vw;
+  }
+
+  .sheet {
+    margin: 0;
+  }
+
+  .enigma {
+    grid-column: 5 / -1;
+  }
+
+  .turing {
+    grid-column: 2 / 7;
+  }
+
+  .tupper {
+    grid-column: 7 / 12;
+    margin-top: 5vw;
+  }
+
+  .wide {
+    column-gap: 3.5vw;
+  }
+
+  .study {
+    gap: 1.75vw;
+    padding: 3.2vw 3vw;
+  }
+
+  .name {
+    font-size: clamp(1.5rem, 2.15vw, 2.75rem);
+  }
+}

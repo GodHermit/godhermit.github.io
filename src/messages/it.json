@@ -1,29 +1,113 @@
 {
-  "bio": {
-    "greeting": "Ciao! Sono Oleh Proidakov 🌹",
-    "descriptions": [
-      "Sviluppatore Frontend",
-      "Risolutore di Problemi Appassionato",
-      "Innovatore Digitale",
-      "Appassionato di Tecnologia",
-      "Esploratore Web3",
-      "Sviluppatore Creativo",
-      "Ingegnere del Software",
-      "Specialista React",
-      "Mago del CSS",
-      "Collaboratore Agile"
+  "meta": {
+    "title": "Oleh Proidakov, sviluppatore Full-Stack",
+    "description": "Oleh Proidakov, sviluppatore Full-Stack con un focus sul backend. 4+ anni di esperienza con API, dati e sistemi progettati per essere belli.",
+    "social": "4+ anni di esperienza, con un focus sul backend: API, dati e sistemi progettati per essere belli.",
+    "imageAlt": "Oleh Proidakov, sviluppatore Full-Stack. Una rosa quasi nera su sfondo rosso."
+  },
+  "nav": {
+    "label": "Principale",
+    "projects": "Progetti",
+    "about": "Chi sono",
+    "contact": "Contatti",
+    "skip": "Vai al contenuto",
+    "language": "Lingua",
+    "menu": "Menu",
+    "close": "Chiudi",
+    "home": "Torna all’inizio"
+  },
+  "rail": {
+    "scroll": "Scorri in basso"
+  },
+  "hero": {
+    "titleA": "Chi",
+    "titleB": "sono",
+    "lead": "Sviluppatore full-stack con un focus sul backend. Progetto le API, i dati e la logica di un prodotto, e ci costruisco sopra l’interfaccia.",
+    "bioA": "Ho 4+ anni di esperienza su entrambi i lati del web: React e Next.js davanti, NestJS, PostgreSQL e Kafka dietro.",
+    "bioB": "Quello che mi sta più a cuore è il sistema stesso: come è diviso, come comunicano le sue parti e se l’insieme è bello.",
+    "stack": "Tech stack",
+    "phrases": [
+      "Esistere è una cosa. Definire la propria esistenza è un’altra.",
+      "Una mente curiosa in un mondo in continuo cambiamento.",
+      "Libertà, individualità e il potere delle idee.",
+      "Ho un debole per i sistemi belli.",
+      "Chiedo «perché» prima di chiedere «come»."
     ],
-    "ageLabel": "Età",
-    "emailLabel": "Email",
-    "githubLabel": "GitHub",
-    "linkedinLabel": "LinkedIn",
-    "telegramLabel": "Telegram",
-    "contactButton": "Contattami ora!",
-    "languages": {
-      "en": "Inglese",
-      "uk": "Ucraino",
-      "it": "Italiano",
-      "ro": "Rumeno"
+    "more": "Oltre l’interfaccia",
+    "roseAlt": "Rosa quasi nera, con petali rosso vino, in piena fioritura su un lungo stelo spinoso con foglie scure"
+  },
+  "beyond": {
+    "titleA": "Oltre",
+    "titleB": "l’interfaccia",
+    "lead": "Da lontano la rosa è nera, sotto la lente è rossa. Voglio che un sistema sia bello fino in fondo, anche nelle parti che nessuno vedrà.",
+    "plate": "Fig. 1",
+    "hint": "Muovi la lente e scopri che cosa rende bella la rosa",
+    "reveal": "Mostra i livelli",
+    "conceal": "Nascondi i livelli",
+    "roseAlt": "Rosa quasi nera con petali rosso vino, vista di fronte. Sotto la lente diventa di un rosso vivo.",
+    "noteA": "Una forma chiara",
+    "noteB": "Nomi onesti",
+    "noteC": "Niente di troppo",
+    "noteD": "Spazio per crescere",
+    "shapeTitle": "Prima la forma",
+    "shape": "Prima di scrivere codice cerco la forma: quali parti esistono, di che cosa risponde ciascuna e come comunicano. Se non riesco a disegnarla in modo semplice, continuo a cercare.",
+    "clueTitle": "Il brutto è un indizio",
+    "clue": "Un punto brutto di solito nasconde un problema vero: una regola nel posto sbagliato o due parti che sanno troppo l’una dell’altra. Correggo la causa.",
+    "failureTitle": "Bello anche quando si guasta",
+    "failure": "Il guasto fa parte del progetto. Quando una parte si ferma, le altre continuano a lavorare e il sistema dice chiaramente che cosa è successo.",
+    "belief": "«La bellezza è la prima prova.»",
+    "beliefBy": "G. H. Hardy, A Mathematician’s Apology, 1940",
+    "margin": "un solo compito"
+  },
+  "craft": {
+    "titleA": "Tech",
+    "titleB": "stack",
+    "lead": "Lo stack è disegnato come una pianta. Il fiore è l’interfaccia, lo stelo porta logica e messaggi, la radice regge dati e server.",
+    "bloom": "Fiore",
+    "stem": "Stelo",
+    "root": "Radice",
+    "note": {
+      "react": "Costruisce interfacce da piccole parti che si aggiornano insieme ai dati.",
+      "next": "Aggiunge a React routing e rendering lato server, così le pagine arrivano già pronte.",
+      "typescript": "Aggiunge i tipi a JavaScript, così molti errori emergono prima dell’esecuzione.",
+      "node": "Esegue JavaScript sul server, per API e lavoro in tempo reale.",
+      "nest": "Dà a un backend Node.js una struttura chiara: moduli, validazione, permessi.",
+      "kafka": "Trasporta eventi tra i servizi e li conserva, così si possono rileggere.",
+      "web3": "Wallet e smart contract: pagamenti e accordi eseguiti su una blockchain.",
+      "postgres": "Conserva dati collegati tra loro e li protegge con vincoli e transazioni.",
+      "redis": "Tiene i dati in memoria per cache, code e accesso rapido.",
+      "linux": "Il sistema operativo dei server, da un piccolo VPS a un grande cloud.",
+      "devops": "Automatizza il percorso dal commit al rilascio, poi lo tiene sotto controllo."
     }
+  },
+  "projects": {
+    "title": "Creati da me",
+    "lead": "Ero curioso di sapere come funzionano, così li ho costruiti io.",
+    "turingTitle": "Simulatore della macchina di Turing",
+    "turing": "Il nastro qui sopra conta in binario, un passo alla volta. Nella versione completa scegli tu l’alfabeto, l’input e le istruzioni.",
+    "turingFigure": "Una macchina di Turing che conta in binario",
+    "run": "Avvia",
+    "pause": "Pausa",
+    "step": "Passo",
+    "state": "Stato",
+    "tupperTitle": "Grafico della formula di Tupper",
+    "tupper": "Con il numero k giusto, la formula di Tupper disegna qualsiasi immagine 106 × 17. Questo k disegna «Oleh was here». Nella versione completa disegni un’immagine e ottieni il suo k.",
+    "tupperFigure": "Il grafico della formula di Tupper all’altezza k, con la scritta «Oleh was here»",
+    "live": "Apri",
+    "source": "Codice",
+    "all": "Altro su GitHub",
+    "enigmaTitle": "Macchina Enigma",
+    "enigma": "Scrivi un messaggio e tre rotori lo cifrano. La versione completa viola anche i cifrari: ha decifrato senza chiave un messaggio di 300 lettere in 30 secondi, su un Mac con GPU Apple.",
+    "enigmaInput": "Messaggio, solo lettere A–Z",
+    "enigmaOutput": "Testo cifrato"
+  },
+  "contact": {
+    "titleA": "Scrivi",
+    "titleB": "un’e-mail",
+    "lead": "Scrivimi di un’idea, di una collaborazione o di come funziona qualcosa in questa pagina.",
+    "write": "Invia un’e-mail",
+    "elsewhere": "Profili",
+    "roseAlt": "Grande rosa quasi nera con petali rosso vino, completamente aperta, vista di fronte",
+    "top": "Torna in cima"
   }
 }
