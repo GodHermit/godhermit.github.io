@@ -109,5 +109,12 @@
     "elsewhere": "Profiles",
     "roseAlt": "Large near-black rose with wine-red petals, fully open, seen from the front",
     "top": "Back to the top"
+  },
+  "notFound": {
+    "metaTitle": "Page not found · Oleh Proidakov",
+    "titleA": "Page",
+    "titleB": "not found",
+    "lead": "There is no page at this address. The link may be old, or the address may have a typo.",
+    "home": "Go to the home page"
   }
 }
