@@ -1,0 +1,41 @@
+# Publishes the front page of projects.olehproidakov.com, which only sends
+# visitors to olehproidakov.com. The main site itself is on Cloudflare.
+#
+# The projects (/enigma-machine/, /turing-machine/, /tuppers-formula/) are
+# published from their own repositories. They share this domain because it is
+# set as the custom domain in this repository's Pages settings.
+name: Deploy projects front page
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/projects-home/**"
+      - ".github/workflows/projects-home.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Upload page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./.github/projects-home
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

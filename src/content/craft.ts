@@ -42,14 +42,14 @@ export const anatomy = [
 export const projects = {
   enigma: {
     source: 'https://github.com/GodHermit/enigma-machine',
-    live: 'https://godhermit.github.io/enigma-machine/',
+    live: 'https://projects.olehproidakov.com/enigma-machine/',
   },
   turing: {
     source: 'https://github.com/GodHermit/turing-machine',
-    live: 'https://godhermit.github.io/turing-machine/',
+    live: 'https://projects.olehproidakov.com/turing-machine/',
   },
   tupper: {
     source: 'https://github.com/GodHermit/tuppers-formula',
-    live: 'https://godhermit.github.io/tuppers-formula/',
+    live: 'https://projects.olehproidakov.com/tuppers-formula/',
   },
 } as const;
